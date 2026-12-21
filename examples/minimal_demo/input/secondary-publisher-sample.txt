@@ -1,0 +1,34 @@
+<!-- ILLUSTRATIVE SYNTHETIC JATS XML SAMPLE (saved as .txt to obey text-only submission extension whitelist; NOT an official evaluation case) -->
+<article>
+  <front>
+    <article-meta>
+      <article-id pub-id-type="doi">10.0000/illustrative-demo-paper-2</article-id>
+      <title-group>
+        <article-title>Commercial P25 TiO2 Slurry Photocatalysis Under Visible-UV Irradiation (Synthetic Example 2)</article-title>
+      </title-group>
+      <contrib-group>
+        <contrib contrib-type="author"><name><surname>Lindholm</surname><given-names>C.</given-names></name></contrib>
+        <contrib contrib-type="author"><name><surname>Okafor</surname><given-names>D.</given-names></name></contrib>
+      </contrib-group>
+    </article-meta>
+  </front>
+  <body>
+    <sec>
+      <title>Abstract</title>
+      <p id="p2-abs-1">Commercial Aeroxide P25 TiO<sub>2</sub> nanoparticle slurry (0.5 g/L catalyst loading) degraded 92.5% of methylene blue at initial concentration 10<sup>-4</sup> mol L<sup>-1</sup> within 60 min under simulated solar illumination.</p>
+    </sec>
+    <sec>
+      <title>Results</title>
+      <p id="p2-res-1">In the 60 min triplicate slurry reactor runs (Table 1), P25 TiO<sub>2</sub> achieved a mean MB degradation efficiency of 89.8% (SD 1.4%), whereas dark adsorption control without illumination removed 7.2% MB.</p>
+      <table-wrap id="tbl-1">
+        <label>Table 1</label>
+        <caption><p>Triplicate 60 min methylene blue degradation results in P25 TiO<sub>2</sub> slurry.</p></caption>
+        <table>
+          <tr><th>Condition</th><th>Initial MB</th><th>Mean Removal (%)</th></tr>
+          <tr><td>P25 TiO<sub>2</sub> + Simulated Solar</td><td>10<sup>-4</sup> mol L<sup>-1</sup></td><td>89.8 (SD 1.4)</td></tr>
+          <tr><td>Dark Adsorption Control</td><td>10<sup>-4</sup> mol L<sup>-1</sup></td><td>7.2</td></tr>
+        </table>
+      </table-wrap>
+    </sec>
+  </body>
+</article>

@@ -1,0 +1,24 @@
+{
+  "_notice": "ILLUSTRATIVE SYNTHETIC EXAMPLE ONLY — NOT AN OFFICIAL EVALUATION CASE.",
+  "source_id": "synth_secondary",
+  "doi": "10.0000/illustrative-demo-paper-2",
+  "title": "Commercial P25 TiO2 Slurry Photocatalysis Under Visible-UV Irradiation (Synthetic Example 2)",
+  "authors": ["C. Lindholm", "D. Okafor"],
+  "paragraphs": [
+    {
+      "paragraph_id": "p2-abs-1",
+      "section": "Abstract",
+      "text": "Commercial Aeroxide P25 TiO2 nanoparticle slurry (0.5 g/L catalyst loading) degraded 92.5% of methylene blue at initial concentration 10-4 mol L-1 within 60 min under simulated solar illumination."
+    },
+    {
+      "paragraph_id": "p2-res-1",
+      "section": "Results",
+      "text": "In the 60 min triplicate slurry reactor runs (Table 1), P25 TiO2 achieved a mean MB degradation efficiency of 89.8% (SD 1.4%), whereas dark adsorption control without illumination removed 7.2% MB."
+    },
+    {
+      "paragraph_id": "p2-lim-1",
+      "section": "Limitations",
+      "text": "Scanning electron microscopy images (Figure 2, not supplied in text bundle) suggested mild particle aggregation; raw time-series absorbance curves are hosted in an external supplement."
+    }
+  ]
+}

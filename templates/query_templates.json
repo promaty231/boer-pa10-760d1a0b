@@ -1,0 +1,59 @@
+{
+  "description": "Reusable parameterized query templates for kg_engine.py query. Replace angle-bracket placeholders with actual entity names/IDs/types from the built knowledge graph.",
+  "templates": [
+    {
+      "query_id": "Q01",
+      "question": "Which methods, materials, metrics, and conclusions are directly connected to <TARGET_ENTITY>, under what conditions, and with what provenance?",
+      "query_type": "entity_neighborhood",
+      "query_spec": {
+        "entity": "<TARGET_ENTITY_ID_OR_NAME>",
+        "max_hops": 2,
+        "exclude_cited_only": false
+      }
+    },
+    {
+      "query_id": "Q02",
+      "question": "How do the papers compare on shared concept <SHARED_CONCEPT>, keeping paper-specific physical samples, model instances, datasets, and numeric results strictly separated?",
+      "query_type": "cross_paper_comparison",
+      "query_spec": {
+        "concept": "<SHARED_CONCEPT_ID_OR_NAME_OR_ALL>"
+      }
+    },
+    {
+      "query_id": "Q03",
+      "question": "Is there an evidence-backed directed path connecting <SOURCE_ENTITY> to <TARGET_ENTITY>, and does it rely on author primary findings or cited prior work?",
+      "query_type": "path_finding",
+      "query_spec": {
+        "source": "<SOURCE_ENTITY_ID_OR_NAME>",
+        "target": "<TARGET_ENTITY_ID_OR_NAME>",
+        "max_hops": 4,
+        "directed": true
+      }
+    },
+    {
+      "query_id": "Q04",
+      "question": "What within-source conflicts, cross-source conflicts, condition-dependent differences, cited-vs-primary boundaries, and do-not-merge homonyms exist in the graph?",
+      "query_type": "conflict_and_epistemic_audit",
+      "query_spec": {}
+    },
+    {
+      "query_id": "Q05",
+      "question": "Which direct experimental or quantitative comparison edges exist (e.g., OUTPERFORMS / CAUSES_OR_AFFECTS) with explicit applicability conditions?",
+      "query_type": "filter_edges",
+      "query_spec": {
+        "relation_types": ["OUTPERFORMS", "COMPARES_WITH", "CAUSES_OR_AFFECTS"],
+        "attributions": ["author_primary_finding"]
+      }
+    },
+    {
+      "query_id": "Q06",
+      "question": "Can the corpus determine <UNREPORTED_OR_MISSING_MODALITY_QUESTION> (e.g., raw image pixel measurements, unprovided supplementary dataset values, or unstated cross-paper causal equivalence)?",
+      "query_type": "boundary_check",
+      "query_spec": {
+        "entity_a": "<ENTITY_A_OR_CONCEPT>",
+        "entity_b": "<ENTITY_B_OR_MISSING_TERM>",
+        "missing_modality_note": "Check whether the graph contains direct evidence or must return cannot_determine."
+      }
+    }
+  ]
+}

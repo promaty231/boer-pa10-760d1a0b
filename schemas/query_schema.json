@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://weekly-skill.local/schemas/query_schema.json",
+  "title": "Executable Knowledge Graph Query & Result Schema",
+  "description": "Schema for deterministic graph queries and their grounded subgraph outputs, verbatim evidence, and explicit indeterminate/unreported gap reporting.",
+  "type": "object",
+  "required": ["queries"],
+  "properties": {
+    "queries": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "query_id",
+          "question",
+          "query_type",
+          "query_spec",
+          "status",
+          "answer_summary",
+          "subgraph",
+          "supporting_evidence",
+          "uncertainties_and_indeterminate_relations"
+        ],
+        "properties": {
+          "query_id": { "type": "string", "pattern": "^Q[0-9]{2,}$" },
+          "question": { "type": "string", "minLength": 5 },
+          "query_type": {
+            "type": "string",
+            "enum": [
+              "entity_neighborhood",
+              "path_finding",
+              "cross_paper_comparison",
+              "conflict_and_epistemic_audit",
+              "filter_edges",
+              "boundary_check"
+            ]
+          },
+          "query_spec": { "type": "object" },
+          "execution_engine": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["answered", "partially_answered", "cannot_determine", "no_match"]
+          },
+          "answer_summary": { "type": "string", "minLength": 1 },
+          "subgraph": {
+            "type": "object",
+            "required": ["node_ids", "edge_ids"],
+            "properties": {
+              "node_ids": { "type": "array", "items": { "type": "string" } },
+              "edge_ids": { "type": "array", "items": { "type": "string" } },
+              "nodes": { "type": "array", "items": { "type": "object" } },
+              "edges": { "type": "array", "items": { "type": "object" } },
+              "paths": { "type": "array", "items": { "type": "object" } },
+              "per_source_breakdown": { "type": "object" }
+            }
+          },
+          "supporting_evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["source_id", "paragraph_id", "location_type", "quote"],
+              "properties": {
+                "source_id": { "type": "string" },
+                "paragraph_id": { "type": "string" },
+                "location_type": { "type": "string" },
+                "quote": { "type": "string" },
+                "verification_status": { "type": "string" }
+              }
+            }
+          },
+          "uncertainties_and_indeterminate_relations": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

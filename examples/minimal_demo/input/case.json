@@ -1,0 +1,20 @@
+{
+  "_notice": "ILLUSTRATIVE SYNTHETIC EXAMPLE ONLY — NOT AN OFFICIAL EVALUATION CASE.",
+  "case_id": "illustrative-demo-tio2-001",
+  "doi": "10.0000/illustrative-demo-paper-1",
+  "title": "Annealed TiO2 Thin Films for Photocatalytic Methylene Blue Degradation (Synthetic Example 1)",
+  "authors": ["Alice Chen", "B. Kumar"],
+  "output_contract": {
+    "required": [
+      "case_id",
+      "status",
+      "sources",
+      "knowledge_graph",
+      "alignment_decisions",
+      "queries",
+      "conflicts",
+      "uncertainty",
+      "change_log"
+    ]
+  }
+}

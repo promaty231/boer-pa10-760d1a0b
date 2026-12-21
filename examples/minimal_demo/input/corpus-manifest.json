@@ -1,0 +1,26 @@
+{
+  "_notice": "ILLUSTRATIVE SYNTHETIC EXAMPLE ONLY — NOT AN OFFICIAL EVALUATION CASE.",
+  "papers": [
+    {
+      "source_id": "synth_primary",
+      "role": "primary",
+      "doi": "10.0000/illustrative-demo-paper-1",
+      "title": "Annealed TiO2 Thin Films for Photocatalytic Methylene Blue Degradation (Synthetic Example 1)",
+      "authors": ["Alice Chen", "B. Kumar"],
+      "license": "CC-BY-4.0 (synthetic illustrative text)",
+      "sha256": "synthetic-demo-hash-001",
+      "file": "primary-material.json"
+    },
+    {
+      "source_id": "synth_secondary",
+      "role": "secondary",
+      "doi": "10.0000/illustrative-demo-paper-2",
+      "title": "Commercial P25 TiO2 Slurry Photocatalysis Under Visible-UV Irradiation (Synthetic Example 2)",
+      "authors": ["C. Lindholm", "D. Okafor"],
+      "license": "CC-BY-4.0 (synthetic illustrative text)",
+      "sha256": "synthetic-demo-hash-002",
+      "file": "secondary-material.json",
+      "xml_file": "secondary-publisher-sample.txt"
+    }
+  ]
+}

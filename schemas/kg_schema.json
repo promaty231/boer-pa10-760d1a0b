@@ -1,0 +1,403 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://weekly-skill.local/schemas/kg_schema.json",
+  "title": "Evidence-Grounded Literature Knowledge Graph Schema",
+  "description": "Portable schema for multi-paper scientific knowledge graphs with two-tier concept/study_instance modeling, verbatim JATS/PDF provenance binding, epistemic attribution, conflict tracking, and incremental update change logs.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "case_id",
+    "status",
+    "sources",
+    "nodes",
+    "edges",
+    "alignment_decisions",
+    "conflicts",
+    "uncertainty",
+    "change_log"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["completed", "partial", "cannot_determine", "failed"]
+    },
+    "status_reason": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_id", "title", "location_type", "has_pdf"],
+        "properties": {
+          "source_id": { "type": "string", "minLength": 1 },
+          "role": { "type": "string", "enum": ["primary", "secondary", "additional", "unknown"] },
+          "doi": { "type": ["string", "null"] },
+          "title": { "type": "string" },
+          "authors": { "type": "array", "items": { "type": "string" } },
+          "license": { "type": ["string", "null"] },
+          "source_hash": { "type": ["string", "null"] },
+          "files": { "type": "array", "items": { "type": "string" } },
+          "alternate_formats": { "type": "array", "items": { "type": "string" } },
+          "xml_verification_file": { "type": ["string", "null"] },
+          "location_type": {
+            "type": "string",
+            "enum": ["jats_paragraph_id", "pdf_page", "markdown_section_line", "xml_id", "text_line", "mixed"]
+          },
+          "has_pdf": { "type": "boolean" },
+          "paragraph_count": { "type": "integer", "minimum": 0 },
+          "parse_status": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "node_id",
+          "canonical_name",
+          "entity_type",
+          "scope_level",
+          "epistemic_role",
+          "surface_forms",
+          "source_ids",
+          "cross_paper",
+          "evidence"
+        ],
+        "properties": {
+          "node_id": { "type": "string", "pattern": "^E[0-9]{3,}$" },
+          "canonical_name": { "type": "string", "minLength": 1 },
+          "entity_type": {
+            "type": "string",
+            "enum": [
+              "Researcher",
+              "Material",
+              "Method",
+              "Task",
+              "Metric",
+              "Conclusion",
+              "Dataset",
+              "Condition",
+              "Instrument",
+              "Phenomenon"
+            ]
+          },
+          "scope_level": {
+            "type": "string",
+            "enum": ["concept", "study_instance"],
+            "description": "concept = abstract cross-paper scientific concept eligible for justified merge; study_instance = paper-scoped physical sample, trained model instance, cohort/dataset, experimental setup, or study-specific conclusion that MUST NOT be merged across papers."
+          },
+          "scoped_source_id": {
+            "type": ["string", "null"],
+            "description": "Required when scope_level is study_instance; null for cross-paper concepts."
+          },
+          "epistemic_role": {
+            "type": "string",
+            "enum": ["author_primary", "cited_secondary", "shared_background"]
+          },
+          "surface_forms": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["text", "source_id"],
+              "properties": {
+                "text": { "type": "string", "minLength": 1 },
+                "source_id": { "type": "string", "minLength": 1 },
+                "form_type": {
+                  "type": "string",
+                  "enum": ["exact_term", "abbreviation", "full_name", "alias", "symbol"]
+                }
+              }
+            }
+          },
+          "attributes": {
+            "type": "object",
+            "description": "Structured metadata such as units, exact reported numeric values (strictly per-source), or experimental parameters."
+          },
+          "source_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+          },
+          "cross_paper": { "type": "boolean" },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/evidence_item" }
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "edge_id",
+          "head_id",
+          "tail_id",
+          "relation_type",
+          "direction",
+          "attribution",
+          "evidence_strength",
+          "conditions",
+          "conflict_status",
+          "source_ids",
+          "cross_paper",
+          "evidence"
+        ],
+        "properties": {
+          "edge_id": { "type": "string", "pattern": "^R[0-9]{3,}$" },
+          "head_id": { "type": "string", "pattern": "^E[0-9]{3,}$" },
+          "tail_id": { "type": "string", "pattern": "^E[0-9]{3,}$" },
+          "relation_type": {
+            "type": "string",
+            "enum": [
+              "USES",
+              "APPLIES_TO",
+              "EVALUATED_BY",
+              "COMPARES_WITH",
+              "OUTPERFORMS",
+              "SUPPORTS",
+              "CONTRADICTS",
+              "CAUSES_OR_AFFECTS",
+              "HAS_CONCLUSION",
+              "AUTHORED_BY",
+              "INSTANCE_OF",
+              "CONDITIONAL_ON",
+              "ASSOCIATED_WITH",
+              "UNRESOLVED_RELATION"
+            ]
+          },
+          "direction": {
+            "type": "string",
+            "enum": ["directed", "undirected"]
+          },
+          "attribution": {
+            "type": "string",
+            "enum": [
+              "author_primary_finding",
+              "cited_prior_work",
+              "hypothesis_or_speculation",
+              "methodological_assumption",
+              "background_definition"
+            ]
+          },
+          "evidence_strength": {
+            "type": "string",
+            "enum": [
+              "direct_experimental",
+              "quantitative_comparison",
+              "direct_methodological",
+              "cited_secondary",
+              "hedged_or_speculative",
+              "insufficient"
+            ]
+          },
+          "conditions": {
+            "type": "object",
+            "description": "Explicit applicability conditions (dataset, physical_sample, experimental_setup, parameters, baseline, reported_value, scope_note). Never blend values across papers."
+          },
+          "conflict_status": {
+            "type": "string",
+            "enum": [
+              "consistent",
+              "within_source_conflict",
+              "cross_source_conflict",
+              "condition_dependent_difference",
+              "unreported"
+            ]
+          },
+          "source_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+          },
+          "cross_paper": { "type": "boolean" },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/evidence_item" }
+          }
+        }
+      }
+    },
+    "alignment_decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "decision_id",
+          "decision",
+          "candidate_mentions",
+          "rationale"
+        ],
+        "properties": {
+          "decision_id": { "type": "string" },
+          "decision": {
+            "type": "string",
+            "enum": ["merged", "do_not_merge", "unresolved"]
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "exact_alias_or_abbreviation",
+              "casing_or_morphological_variant",
+              "same_abstract_concept",
+              "homonym_different_referent",
+              "different_physical_sample_or_instance",
+              "different_dataset_or_conditions",
+              "same_paper_multiformat_not_cross_paper",
+              "insufficient_evidence"
+            ]
+          },
+          "candidate_mentions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["surface_form", "source_id"],
+              "properties": {
+                "surface_form": { "type": "string" },
+                "source_id": { "type": "string" },
+                "node_id": { "type": ["string", "null"] },
+                "paragraph_id": { "type": ["string", "null"] }
+              }
+            }
+          },
+          "canonical_node_id": { "type": ["string", "null"] },
+          "kept_separate_node_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "rationale": { "type": "string", "minLength": 1 },
+          "evidence": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/evidence_item" }
+          }
+        }
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["conflict_id", "conflict_type", "summary", "disposition"],
+        "properties": {
+          "conflict_id": { "type": "string" },
+          "conflict_type": {
+            "type": "string",
+            "enum": [
+              "within_source_conflict",
+              "cross_source_conflict",
+              "condition_dependent_difference",
+              "homonym_collision",
+              "formula_linearization_ambiguity",
+              "metadata_boundary"
+            ]
+          },
+          "involved_node_ids": { "type": "array", "items": { "type": "string" } },
+          "involved_edge_ids": { "type": "array", "items": { "type": "string" } },
+          "source_ids": { "type": "array", "items": { "type": "string" } },
+          "summary": { "type": "string" },
+          "disposition": { "type": "string" },
+          "evidence": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/evidence_item" }
+          }
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item_id", "category", "description"],
+        "properties": {
+          "item_id": { "type": "string" },
+          "category": {
+            "type": "string",
+            "enum": [
+              "missing_modality",
+              "unreported_field",
+              "linearized_formula",
+              "no_pdf_page_numbers",
+              "cannot_determine_relation",
+              "parse_limitation",
+              "within_source_ambiguity",
+              "cross_paper_incomparability"
+            ]
+          },
+          "source_ids": { "type": "array", "items": { "type": "string" } },
+          "description": { "type": "string" },
+          "impact_and_mitigation": { "type": "string" }
+        }
+      }
+    },
+    "change_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["version", "operation", "timestamp_utc", "summary"],
+        "properties": {
+          "version": { "type": "integer", "minimum": 1 },
+          "operation": {
+            "type": "string",
+            "enum": ["initial_build", "incremental_update", "alignment_audit", "query_execution", "validation"]
+          },
+          "timestamp_utc": { "type": "string" },
+          "sources_ingested": { "type": "array", "items": { "type": "string" } },
+          "preserved_node_ids": { "type": "array", "items": { "type": "string" } },
+          "added_node_ids": { "type": "array", "items": { "type": "string" } },
+          "merged_node_ids": { "type": "array", "items": { "type": "string" } },
+          "kept_separate_node_ids": { "type": "array", "items": { "type": "string" } },
+          "added_edge_ids": { "type": "array", "items": { "type": "string" } },
+          "conflicts_flagged": { "type": "array", "items": { "type": "string" } },
+          "summary": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "evidence_item": {
+      "type": "object",
+      "required": ["source_id", "paragraph_id", "location_type", "quote"],
+      "properties": {
+        "source_id": { "type": "string", "minLength": 1 },
+        "paragraph_id": { "type": "string", "minLength": 1 },
+        "location_type": {
+          "type": "string",
+          "enum": ["jats_paragraph_id", "pdf_page", "markdown_section_line", "xml_id", "text_line"]
+        },
+        "pdf_page": {
+          "type": ["integer", "null"],
+          "description": "MUST be null when source has no actual PDF."
+        },
+        "section": { "type": ["string", "null"] },
+        "quote": { "type": "string", "minLength": 4 },
+        "xml_verified_formula": { "type": ["string", "null"] },
+        "verification_status": {
+          "type": "string",
+          "enum": ["verified_exact", "verified_normalized", "unverified_quote_mismatch", "missing_locator", "pending"]
+        },
+        "char_span": {
+          "type": ["array", "null"],
+          "items": { "type": "integer" },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    }
+  }
+}

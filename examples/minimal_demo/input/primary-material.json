@@ -1,0 +1,24 @@
+{
+  "_notice": "ILLUSTRATIVE SYNTHETIC EXAMPLE ONLY — NOT AN OFFICIAL EVALUATION CASE.",
+  "source_id": "synth_primary",
+  "doi": "10.0000/illustrative-demo-paper-1",
+  "title": "Annealed TiO2 Thin Films for Photocatalytic Methylene Blue Degradation (Synthetic Example 1)",
+  "authors": ["Alice Chen", "B. Kumar"],
+  "paragraphs": [
+    {
+      "paragraph_id": "p1-abs-1",
+      "section": "Abstract",
+      "text": "We fabricated anatase titanium dioxide (TiO2) thin films annealed at 500 C on quartz substrates and evaluated their photocatalytic degradation of methylene blue (MB) under 365 nm UV irradiation."
+    },
+    {
+      "paragraph_id": "p1-res-1",
+      "section": "Results",
+      "text": "Under 365 nm UV light for 120 min, the 500 C annealed TiO2 thin film (sample TF-500) achieved 84.2% MB degradation efficiency, outperforming the unannealed amorphous TiO2 film baseline (41.0% degradation) under identical 10 mg/L initial MB concentration."
+    },
+    {
+      "paragraph_id": "p1-disc-1",
+      "section": "Discussion",
+      "text": "Prior review studies by Miller et al. reported that nitrogen doping can narrow the TiO2 bandgap toward visible light, although our present study did not test doped samples."
+    }
+  ]
+}

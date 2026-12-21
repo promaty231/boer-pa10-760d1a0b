@@ -1,0 +1,40 @@
+{
+  "nodes": [
+    {"id": "mat_c", "canonical_name": "Titanium dioxide (TiO2)", "type": "Material", "scope_level": "concept",
+     "evidence": [{"source_id": "synth_primary", "paragraph_id": "p1-abs-1", "quote": "anatase titanium dioxide (TiO2) thin films"},
+                  {"source_id": "synth_secondary", "paragraph_id": "p2-abs-1", "quote": "Commercial Aeroxide P25 TiO2 nanoparticle slurry", "xml_verified_formula": "TiO_{2}"}]},
+    {"id": "s_p1", "canonical_name": "TF-500 thin film (primary)", "type": "Material", "scope_level": "study_instance", "scoped_source_id": "synth_primary",
+     "evidence": [{"source_id": "synth_primary", "paragraph_id": "p1-res-1", "quote": "the 500 C annealed TiO2 thin film (sample TF-500) achieved 84.2% MB degradation efficiency"}]},
+    {"id": "s_p2", "canonical_name": "Commercial P25 slurry (secondary)", "type": "Material", "scope_level": "study_instance", "scoped_source_id": "synth_secondary",
+     "evidence": [{"source_id": "synth_secondary", "paragraph_id": "p2-abs-1", "quote": "degraded 92.5% of methylene blue", "xml_verified_formula": "10^{-4} mol L^{-1}"}]}
+  ],
+  "edges": [
+    {"source": "s_p1", "target": "mat_c", "relation": "INSTANCE_OF", "attribution": "author_primary_finding", "evidence_strength": "direct_methodological",
+     "evidence": [{"source_id": "synth_primary", "paragraph_id": "p1-res-1", "quote": "the 500 C annealed TiO2 thin film (sample TF-500) achieved 84.2% MB degradation efficiency"}]},
+    {"source": "s_p2", "target": "mat_c", "relation": "INSTANCE_OF", "attribution": "author_primary_finding", "evidence_strength": "direct_methodological",
+     "conflict_status": "within_source_conflict",
+     "evidence": [{"source_id": "synth_secondary", "paragraph_id": "p2-res-1", "quote": "P25 TiO2 achieved a mean MB degradation efficiency of 89.8% (SD 1.4%)"}]}
+  ],
+  "alignment_decisions": [
+    {"decision": "merged", "category": "same_abstract_concept", "canonical_node_id": "mat_c",
+     "candidate_mentions": [{"surface_form": "titanium dioxide", "source_id": "synth_primary"}, {"surface_form": "TiO2", "source_id": "synth_secondary"}],
+     "rationale": "Same abstract compound class (TiO2) referenced by both papers; concrete samples kept separate.",
+     "evidence": [{"source_id": "synth_primary", "paragraph_id": "p1-abs-1", "quote": "anatase titanium dioxide (TiO2) thin films"}]},
+    {"decision": "do_not_merge", "category": "different_physical_sample_or_instance", "kept_separate_node_ids": ["s_p1", "s_p2"],
+     "rationale": "Thin film (primary) vs. slurry (secondary) are different physical samples under different conditions; shared TiO2 term does not imply the same instance.",
+     "evidence": [{"source_id": "synth_primary", "paragraph_id": "p1-res-1", "quote": "the 500 C annealed TiO2 thin film (sample TF-500) achieved 84.2% MB degradation efficiency"}]}
+  ],
+  "conflicts": [
+    {"conflict_type": "within_source_conflict", "involved_node_ids": ["s_p2"], "source_ids": ["synth_secondary"],
+     "summary": "Abstract reports 92.5% MB degradation while Results/Table 1 reports mean 89.8% (SD 1.4%).",
+     "evidence": [{"source_id": "synth_secondary", "paragraph_id": "p2-res-1", "quote": "P25 TiO2 achieved a mean MB degradation efficiency of 89.8% (SD 1.4%)"}]}
+  ],
+  "uncertainty": [
+    {"category": "missing_modality", "source_ids": ["synth_secondary"], "description": "SEM particle images (Figure 2) and raw absorbance curves are referenced but not supplied; no values are inferred from them."}
+  ],
+  "queries": [
+    {"query_id": "Q01", "question": "Compare the two papers' MB degradation performance on TiO2 without blending their values.", "query_type": "cross_paper_comparison", "concept": "mat_c"},
+    {"query_id": "Q02", "question": "Audit conflicts and epistemic attribution in this corpus.", "query_type": "conflict_and_epistemic_audit"}
+  ],
+  "status": "completed"
+}
